@@ -63,7 +63,7 @@ What survives a boom is not the code. It's the record of what the code was suppo
 
 That record is what you're paying for. Not the click-dummy.
 
-There's a second question hiding in his request, and in all those "you'll be out of a job" conversations: if the tool really can do my job, what exactly was I still for? But that's for another day.
+There's a second question hiding in his request, and in all those "you'll be out of a job" conversations: if the tool really can do my job, what exactly was I still for? That one got its own post: [Who's Actually Out of a Job?](https://roll.bybacon.com/2026/10/21/whos-actually-out-of-a-job.html)
 
 ---
 
