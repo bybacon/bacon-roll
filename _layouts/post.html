@@ -12,12 +12,54 @@ layout: default
       </time>
       {%- if page.author -%}
         • <span itemprop="author" itemscope itemtype="http://schema.org/Person"><span class="p-author h-card" itemprop="name">{{ page.author }}</span></span>
-      {%- endif -%}</p>
+      {%- endif -%}
+      {%- for tag in page.tags %} • <a class="tag" href="{{ "/tags/" | relative_url }}#{{ tag | slugify }}">{{ tag }}</a>{%- endfor -%}
+    </p>
   </header>
 
   <div class="post-content e-content" itemprop="articleBody">
     {{ content }}
   </div>
+
+  <footer class="post-footer">
+    <p class="post-subscribe">A new post goes up every Wednesday. <a href="{{ "/feed.xml" | relative_url }}" data-umami-event="rss" data-umami-event-location="post">Follow along by RSS</a>.</p>
+    {%- assign related = "" | split: "" -%}
+    {%- for post in site.posts -%}
+      {%- if post.url == page.url or post.url == page.next.url or post.url == page.previous.url -%}{%- continue -%}{%- endif -%}
+      {%- assign shared = false -%}
+      {%- for tag in page.tags -%}
+        {%- if post.tags contains tag -%}{%- assign shared = true -%}{%- endif -%}
+      {%- endfor -%}
+      {%- if shared -%}{%- assign related = related | push: post -%}{%- endif -%}
+      {%- if related.size == 3 -%}{%- break -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if related.size > 0 -%}
+    <nav class="post-related" aria-label="Related posts">
+      <span class="post-nav-label">More on this topic</span>
+      <ul>
+        {%- for post in related -%}
+        <li><a href="{{ post.url | relative_url }}" data-umami-event="post-footer-related">{{ post.title | escape }}</a></li>
+        {%- endfor -%}
+      </ul>
+    </nav>
+    {%- endif -%}
+    {%- if page.next or page.previous -%}
+    <nav class="post-nav" aria-label="More posts">
+      {%- if page.next -%}
+      <a class="post-nav-link" href="{{ page.next.url | relative_url }}" data-umami-event="post-footer-next">
+        <span class="post-nav-label">Next</span>
+        <span class="post-nav-title">{{ page.next.title | escape }}</span>
+      </a>
+      {%- endif -%}
+      {%- if page.previous -%}
+      <a class="post-nav-link" href="{{ page.previous.url | relative_url }}" data-umami-event="post-footer-previous">
+        <span class="post-nav-label">Previous</span>
+        <span class="post-nav-title">{{ page.previous.title | escape }}</span>
+      </a>
+      {%- endif -%}
+    </nav>
+    {%- endif -%}
+  </footer>
 
   <a class="u-url" href="{{ page.url | relative_url }}" hidden></a>
 </article>

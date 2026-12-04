@@ -1,5 +1,7 @@
 title: bacon roll
 description: "Software, teams, and the craft of building things that work."
+tagline: "software, teams, and engineering culture"
+logo: /assets/bacon-square.png
 baseurl: ""
 url: "https://roll.bybacon.com"
 author: alex berger
@@ -20,4 +22,6 @@ header_pages:
   - about.markdown
 
 exclude:
+  - Readme.md
+  - foss.md
   - bacon-blog-content/

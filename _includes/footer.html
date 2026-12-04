@@ -23,3 +23,18 @@
   </div>
 
 </footer>
+<script>
+// Umami events for links without an explicit data-umami-event: email, RSS, GitHub, other outbound.
+document.addEventListener('click', function (e) {
+  var a = e.target.closest && e.target.closest('a[href]');
+  if (!a || a.dataset.umamiEvent || !window.umami) return;
+  var href = a.getAttribute('href');
+  if (href.indexOf('mailto:') === 0) {
+    umami.track('email');
+  } else if (/\/feed\.xml$/.test(a.pathname)) {
+    umami.track('rss', { location: 'content' });
+  } else if (a.host && a.host !== location.host) {
+    umami.track(a.host === 'github.com' ? 'github' : 'outbound', { url: a.href });
+  }
+});
+</script>
